@@ -19,7 +19,7 @@
   --seed-border-strong: #cbd5e1;
 
   /* ---- 2) Ramps ---- */
-  --accent-100: color-mix(in oklch, var(--seed-accent) 10%, white);
+  --accent-100: color-mix(in oklch, var(--seed-accent) 10%, white); 
   --accent-200: color-mix(in oklch, var(--seed-accent) 30%, white);
   --accent-300: color-mix(in oklch, var(--seed-accent) 50%, white);
   --accent-400: color-mix(in oklch, var(--seed-accent) 75%, white);
