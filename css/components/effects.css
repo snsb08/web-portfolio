@@ -68,10 +68,74 @@
 
 }
 
+
+
+/* Greeting: cycles once, then rests on "Hello" */
+.greeting { 
+    display: grid; 
+    font-size: 2rem; 
+    font-weight: 600; 
+}
+
+.greeting span { 
+    grid-area: 1 / 1; 
+    opacity: 0; 
+}
+
+.greeting span:last-child { 
+    opacity: 1; 
+}
+
+
+/* Name: Tilt Prism can rotate in 3D */
+.main-header { transition: font-variation-settings 0.5s ease; }
+.main-header:hover { 
+    font-variation-settings: "XROT" 20, "YROT" 70; 
+    color: var(--color-primary);
+}
+
+
 @media (prefers-reduced-motion: reduce) {
     .glass-panel {
         backdrop-filter: none;
         background: rgba(0, 0, 0, 0.7);
         transition: none;
     }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* .greeting span { animation: greet 0.9s both; }
+  .greeting span:nth-child(2) { animation-delay: 0.9s; }
+  .greeting span:last-child { animation: arrive 0.5s 1.8s both; } */
+  .greeting span { animation: 10s infinite both; }
+  .greeting span:last-child { animation-name: hello; }
+  .greeting span:first-child { animation-name: hola; }
+  .greeting span:nth-child(2) { animation-name: bonjour; }
+  .greeting:hover span { animation-play-state: paused; }
+  .main-header { animation: swing 2s ease-out; }
+  .project-card { transition: background-size 0.35s ease, transform 0.2s ease; }
+  .project-card:hover { transform: translateY(-4px) rotate(-0.5deg); }
+  .btn, .project-btn { transition: transform 0.2s ease, background-color 0.2s ease; }
+  .btn:hover, .project-btn:hover { transform: translateY(-3px) scale(1.04); }
+}
+
+@keyframes hello {
+  0% { opacity: 0; transform: translateY(0.5rem); }
+  5%, 45% { opacity: 1; transform: none; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes hola {
+  0%, 50% { opacity: 0; transform: translateY(0.5rem); }
+  55%, 70% { opacity: 1; transform: none; }
+  75%, 100% { opacity: 0; }
+}
+@keyframes bonjour {
+  0%, 75% { opacity: 0; transform: translateY(0.5rem); }
+  80%, 95% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+@keyframes swing {
+  0% { font-variation-settings: "XROT" -45, "YROT" -45; }
+  60% { font-variation-settings: "XROT" 15, "YROT" 20; }
+  100% { font-variation-settings: "XROT" 0, "YROT" 0; }
 }

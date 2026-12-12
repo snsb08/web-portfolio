@@ -22,3 +22,18 @@ nav {
   margin: 0; 
   padding: 0; 
 }
+
+nav a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor)
+              left bottom / 0 2px no-repeat;
+  padding-bottom: 4px;
+}
+nav a:hover,
+nav a:focus-visible { background-size: 100% 2px; }
+html { scroll-padding-top: 5rem; } /* helps if your nav is sticky */
+
+@media (prefers-reduced-motion: no-preference) {
+  nav a { transition: background-size .25s ease; }
+  html { scroll-behavior: smooth; }
+}

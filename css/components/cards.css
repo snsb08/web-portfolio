@@ -409,3 +409,27 @@
   padding: 0.5rem;
   font-size: 0.8rem;
 }
+
+/* Projects */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--spacing-md);
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(90deg, var(--color-accent), var(--seed-accent-2))
+              left top / 0 5px no-repeat, var(--color-surface);
+}
+.project-card:hover,
+.project-card:focus-within { background-size: 100% 5px; border-color: var(--color-accent); }
+.project-btn { margin-top: auto; }
+
+/* Large cards stay still, so only clickable or small items move */
+.card:hover { transform: none; }
