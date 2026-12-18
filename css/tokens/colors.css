@@ -51,7 +51,9 @@
   --color-text-lighter: light-dark(var(--accent-100), oklch(0.18 0.02 260)); /* text on the nav bar */
   --color-text-top-section: light-dark(var(--accent-800), var(--accent-200));
   /* was accent-2-600, which measured about 2.1:1 on the top section in light mode */
-  --color-header-main: light-dark(var(--accent-2-800), var(--accent-2-300));
+  --color-header-main: light-dark(var(--accent-2-600), var(--accent-2-300));
+  --color-header-main-hover: light-dark(var(--accent-600), var(--accent-300));
+
 
   /* Links inside page content (cards, paragraphs) */
   --color-link: light-dark(var(--accent-600), var(--accent-200));
@@ -87,6 +89,11 @@
   --theme-toggle-border: color-mix(in srgb, var(--header-text) 40%, var(--header-bg));
   --theme-toggle-bg-hover: color-mix(in srgb, var(--header-text) 30%, var(--header-bg));
   --theme-toggle-border-hover: color-mix(in srgb, var(--header-text) 55%, var(--header-bg));
+
+  /* Greeting colors */
+  --color-greet-1: light-dark(var(--accent-2-600), var(--accent-2-500));     /* Hola */
+  --color-greet-2: light-dark(var(--accent-2-700), var(--accent-300)); /* Bonjour */
+  --color-greet-3: light-dark(var(--accent-500), var(--accent-2-90));     /* Hello */
 
   /* Shadows (decorative; don't rely on them alone to separate content) */
   --shadow-color: light-dark(rgb(0 0 0 / 0.09), rgb(0 0 0 / 0.28));
