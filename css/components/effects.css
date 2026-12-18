@@ -70,11 +70,14 @@
 
 
 
-/* Greeting: cycles once, then rests on "Hello" */
+/* Greeting animation loop */
 .greeting { 
     display: grid; 
-    font-size: 2rem; 
+    /* font-size: 2rem;  */
     font-weight: 600; 
+    font-size: clamp(1rem, 1.2rem + 1.5vw, 2rem);
+    margin-block: 0 0.25rem;
+    /* text-shadow: 0 1px 3px var(--color-greet-shadow); */
 }
 
 .greeting span { 
@@ -82,16 +85,25 @@
     opacity: 0; 
 }
 
+.greeting span:first-child { 
+    color: var(--color-accent); 
+}
+
+/* Fallback when motion is reduced: show only Hello */
 .greeting span:last-child { 
     opacity: 1; 
 }
+
+.greeting span:nth-child(1) { color: var(--color-greet-1); } /* Hola */
+.greeting span:nth-child(2) { color: var(--color-greet-2); } /* Bonjour */
+.greeting span:nth-child(3) { color: var(--color-greet-3); } /* Hello */
 
 
 /* Name: Tilt Prism can rotate in 3D */
 .main-header { transition: font-variation-settings 0.5s ease; }
 .main-header:hover { 
     font-variation-settings: "XROT" 20, "YROT" 70; 
-    color: var(--color-primary);
+    color: var(--color-header-main-hover);
 }
 
 
@@ -107,11 +119,19 @@
   /* .greeting span { animation: greet 0.9s both; }
   .greeting span:nth-child(2) { animation-delay: 0.9s; }
   .greeting span:last-child { animation: arrive 0.5s 1.8s both; } */
-  .greeting span { animation: 10s infinite both; }
-  .greeting span:last-child { animation-name: hello; }
-  .greeting span:first-child { animation-name: hola; }
-  .greeting span:nth-child(2) { animation-name: bonjour; }
-  .greeting:hover span { animation-play-state: paused; }
+  /* second test */
+  /* .greeting span { animation: 10s infinite both; }
+  .greeting span:nth-child(1) { animation-name: hola; }
+    .greeting span:nth-child(2) { animation-name: bonjour; }
+    .greeting span:nth-child(3) { animation-name: hello;} */
+  /* .greeting:hover span { animation-play-state: paused; } */
+    .greeting span {
+            animation: greet 9s infinite both;
+        }
+        .greeting span:nth-child(1) { animation-delay: 0s; }  /* Hola */
+        .greeting span:nth-child(2) { animation-delay: 3s; }  /* Bonjour */
+        .greeting span:nth-child(3) { animation-delay: 6s; }  /* Hello */
+
   .main-header { animation: swing 2s ease-out; }
   .project-card { transition: background-size 0.35s ease, transform 0.2s ease; }
   .project-card:hover { transform: translateY(-4px) rotate(-0.5deg); }
@@ -119,21 +139,28 @@
   .btn:hover, .project-btn:hover { transform: translateY(-3px) scale(1.04); }
 }
 
-@keyframes hello {
+/* @keyframes hola {
   0% { opacity: 0; transform: translateY(0.5rem); }
   5%, 45% { opacity: 1; transform: none; }
   50%, 100% { opacity: 0; }
 }
-@keyframes hola {
+@keyframes bonjour {
   0%, 50% { opacity: 0; transform: translateY(0.5rem); }
   55%, 70% { opacity: 1; transform: none; }
   75%, 100% { opacity: 0; }
 }
-@keyframes bonjour {
+@keyframes hello {
   0%, 75% { opacity: 0; transform: translateY(0.5rem); }
   80%, 95% { opacity: 1; transform: none; }
   100% { opacity: 0; }
+} */
+
+@keyframes greet {
+    0%       { opacity: 0; transform: translateY(0.5rem); }
+    5%, 28%  { opacity: 1; transform: none; }
+    33%,100% { opacity: 0; }
 }
+
 @keyframes swing {
   0% { font-variation-settings: "XROT" -45, "YROT" -45; }
   60% { font-variation-settings: "XROT" 15, "YROT" 20; }

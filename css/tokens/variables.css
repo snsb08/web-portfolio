@@ -4,18 +4,10 @@
     --spacing-lg: 2rem; */
     --font-body: helvetica, sans-serif;
 
-    /* Font Families */
-    --font-main-header: "Tilt Prism", sans-serif;
-    /* font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-  font-variation-settings:
-    "XROT" 0,
-    "YROT" 0; */
-
      /* Typography */
     --font-family-sans: system-ui, sans-serif;
     --font-family-mono: monospace;
+    --font-main-header: "Tilt Prism", sans-serif;
     --font-size-xs: clamp(0.9rem, 0.227vw + 0.827rem, 1.1rem);
     --font-size-sm: clamp(1.2rem, 0.227vw + 1.127rem, 1.4rem);
    /*Base body size*/
@@ -40,6 +32,8 @@
     --font-size-xl: calc(var(--base) * pow(var(--ratio), 2));
     --font-size-2xl: calc(var(--base) * pow(var(--ratio), 3));
     --font-size-3xl: calc(var(--base) * pow(var(--ratio), 4));
+    --font-size-4xl: calc(var(--base) * pow(var(--ratio), 5));
+
 
     /* 3. Snapping to Clean Values with round() */
     --font-size-xl: round(calc(var(--base) * pow(var(--ratio), 2)), 1px);
@@ -51,6 +45,7 @@
     --font-size-heading-sm: var(--font-size-lg);
     --font-size-heading-lg: var(--font-size-xl);
     --font-size-display:    var(--font-size-xl);
+    --font-size-main-header: clamp(var(--font-size-2xl), 8vw, var(--font-size-4xl));
     --font-family-heading: var(--font-family-sans);
     --font-family-body:    var(--font-body);
 

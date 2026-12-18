@@ -27,12 +27,16 @@ a {
 
 .main-header {
   font-family: var(--font-main-header);
-  font-size: clamp(2.5rem, 8vw, 80px);
+  /* font-size: clamp(2.5rem, 8vw, 80px);
+  font-size: clamp(2.75rem, 1.5rem + 6vw, 5rem);  */
+  font-size: var(--font-size-main-header);
   color: var(--color-header-main);
   text-align: center;
-  margin: var(--spacing-3xl);
+  margin: var(--spacing-2xl);
   margin-bottom: var(--spacing-md);
+  margin: 0 0 var(--spacing-sm);
   line-height: 0.8;
+   /* margin-block: 0 0.75rem; */
 
   /* Specific to "Tilt Prism" font family: */
   font-optical-sizing: auto;
@@ -46,11 +50,21 @@ a {
 .sub-header {
   margin-bottom: var(--spacing-lg);
   font-weight: 600;
+   /* font-size: var(--font-size-sm); may change  */
+   font-size: clamp(var(--font-size-xs), 2.5vw + 0.5rem, var(--font-size-sm));
+  text-wrap: balance; 
 }
 
 h2 { 
   color: var(--color-text-top-section);
 }
+
+.intro {           
+    max-width: 30rem;
+    margin-inline: auto;    
+    text-align: justify;
+}  
+    
 
 .skip-link {
   position: absolute;
